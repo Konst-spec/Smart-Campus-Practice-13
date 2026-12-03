@@ -39,6 +39,16 @@ describe('checkAvailability', () => {
     expect(d).toEqual({ kind: 'available' });
   });
 
+  it('AC2: explains how to correct a 121-minute request', () => {
+    const start = 11 * 60;
+    const d = checkAvailability({ room, start, end: start + 121, currentMinutes: NOW, bookings });
+
+    expect(d).toEqual({
+      kind: 'unavailable',
+      reasons: ['You entered 121 min. The maximum is 120 min. Shorten the duration by at least 1 min.'],
+    });
+  });
+
   it('AC3: rejects a blocked room', () => {
     const d = checkAvailability({ room: blockedRoom, start: 10 * 60, end: 11 * 60, currentMinutes: NOW, bookings: [] });
     expect(d.kind === 'unavailable' && d.reasons.join(' ')).toContain('blocked for maintenance');

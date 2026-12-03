@@ -35,7 +35,8 @@ export function checkAvailability({
   // AC2 — duration cap
   const duration = end - start;
   if (duration > MAX_DURATION) {
-    reasons.push(`The selected duration is ${duration} min, which exceeds the ${MAX_DURATION}-min maximum. Please shorten the booking.`);
+    const excessMinutes = duration - MAX_DURATION;
+    reasons.push(`You entered ${duration} min. The maximum is ${MAX_DURATION} min. Shorten the duration by at least ${excessMinutes} min.`);
   }
 
   // AC3 — blocked room
